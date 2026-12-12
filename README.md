@@ -44,12 +44,13 @@ Para cambiar la URL de la API, copia `frontend/.env.example` a `frontend/.env.lo
 - Carrito con edición de cantidades, eliminación y persistencia local.
 - Registro de pedido conectado a la API y persistido en base de datos, sin cobro en línea.
 - Registro/login con contraseña BCrypt, JWT y roles `USER` / `ADMIN`.
-- CRUD administrativo de accesorios, listado de pedidos y actualización de estado.
+- Panel de cliente con historial de pedidos y panel ADMIN para gestionar accesorios y estados de pedidos.
+- Video de pista integrado mediante reproductor de YouTube.
 - H2 para desarrollo y perfil PostgreSQL configurable por variables de entorno.
 
 ## Pruebas de navegador
 
-Vitest Browser ejecuta cinco casos de navegador en el motor Chromium de Google Chrome mediante Playwright. Los casos viven en `frontend/src/App.browser.test.jsx`; el informe de resultados esta en `docs/test-report.md`.
+Vitest Browser ejecuta siete casos de navegador en Chromium mediante Playwright. Las respuestas REST se simulan, por lo que estas pruebas comprueban la interfaz y no el backend real. Los casos viven en `frontend/src/App.browser.test.jsx`; el alcance está documentado en `docs/test-report.md`.
 
 ```powershell
 cd frontend
@@ -58,8 +59,20 @@ npm run test:browser
 
 ## Documentación técnica
 
+- [Especificación de requisitos (ERS)](docs/ERS.md)
+- [Manual de usuario](docs/manual-usuario.md)
+- [API REST](docs/api.md)
+- [Instalación e integración](docs/integracion.md)
+- [Cobertura y alcance de pruebas](docs/test-report.md)
+- [Guion de presentación individual](docs/guion-presentacion.md)
 - [API y configuración de base de datos](backend/README.md)
 - [Mapa de imágenes utilizadas](frontend-assets.md)
+
+## Paquetes de entrega
+
+Los paquetes separados `Vcars-frontend.zip`, `Vcars-backend.zip` y `Vcars-documentacion.zip` se generan en la carpeta raíz del proyecto. El ZIP completo del frontend incluye las imágenes de `public/assets`; no incluye `node_modules` ni `dist`.
+
+En GitHub se publica el paquete ligero `Vcars-frontend-source.zip` junto a los ZIP individuales de imágenes para mantener cada descarga bajo el límite de carga web. Descarga los assets enumerados en `frontend-assets.md` y extráelos en la carpeta del proyecto conservando sus rutas. Los otros paquetes públicos se llaman `Vcars-backend.zip` y `Vcars-docs.zip`.
 
 ## Paquetes publicados en GitHub
 
